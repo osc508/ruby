@@ -1,0 +1,231 @@
+# Adds OSC 508 support to terminal programs, to make them accessible.
+module OSC508
+  VERSION: String
+
+  # Names an element.
+  type key = String | Symbol
+
+  # What an element is. Roles are ARIA's (§7.6).
+  type role = :generic | :group | :region | :heading | :paragraph | :text | :separator | :toolbar
+            | :document | :log | :status | :alert | :timer | :figure | :image | :note | :code | :terminal
+            | :button | :link | :checkbox | :radio | :radiogroup | :switch | :textbox | :searchbox
+            | :combobox | :slider | :spinbutton | :progressbar | :meter | :scrollbar
+            | :list | :listitem | :listbox | :option | :menu | :menubar | :menuitem | :menuitemcheckbox
+            | :menuitemradio | :tablist | :tab | :tabpanel | :tree | :treeitem | :table | :grid | :row
+            | :rowgroup | :cell | :gridcell | :columnheader | :rowheader
+            | :dialog | :alertdialog | :tooltip
+
+  # Something that can be done to an element (§9.1).
+  type action_name = :click | :focus | :expand | :collapse | :increment | :decrement | :scroll_into_view
+                   | :scroll_up | :scroll_down | :show_context_menu | :dismiss | :custom
+                   | :set_value | :set_selection
+
+  # How changes to an element are announced (§7.4).
+  type live = :off | :polite | :assertive
+
+  # How soon an announcement is spoken: once the screen reader has finished speaking, or right away.
+  type priority = :polite | :assertive
+
+  # Whether a tree stands in for the terminal's text or adds to it (§11.3).
+  type presentation = :replace | :supplement
+
+  # Why a tree can't be sent.
+  type tree_error_code = :too_deep | :too_many_children | :too_many_nodes | :too_large
+
+  # Where a client writes. If it has a `flush` method, that's called too.
+  interface _Output
+    def write: (String) -> untyped
+  end
+
+  interface _OnDemand
+    def call: () -> untyped
+  end
+
+  interface _OnAction
+    def call: (Action) -> untyped
+  end
+
+  # Writes a tree out as it would be sent, for a test to compare (§11.5).
+  def self.format: (Tree tree) -> String
+
+  class CustomAction < Data
+    attr_reader id: Integer
+    attr_reader label: String
+
+    def self.new: (Integer id, String label) -> instance
+                | (id: Integer, label: String) -> instance
+  end
+
+  class Selection < Data
+    attr_reader anchor: Integer
+    attr_reader focus: Integer
+
+    def self.new: (Integer anchor, Integer focus) -> instance
+                | (anchor: Integer, focus: Integer) -> instance
+  end
+
+  class Bounds < Data
+    attr_reader col: Integer
+    attr_reader row: Integer
+    attr_reader cols: Integer
+    attr_reader rows: Integer
+
+    def self.new: (Integer col, Integer row, Integer cols, Integer rows) -> instance
+                | (col: Integer, row: Integer, cols: Integer, rows: Integer) -> instance
+  end
+
+  class Region < Data
+    attr_reader rows: Integer
+    attr_reader cursor: Integer?
+
+    def self.new: (Integer rows, ?Integer? cursor) -> instance
+                | (rows: Integer, ?cursor: Integer?) -> instance
+  end
+
+  class Element < Data
+    attr_reader role: role
+    attr_reader key: key?
+    attr_reader label: String?
+    attr_reader value: String?
+    attr_reader description: String?
+    attr_reader placeholder: String?
+    attr_reader lang: String?
+    attr_reader actions: Array[action_name]
+    attr_reader custom_actions: Array[CustomAction]
+    attr_reader selected: bool?
+    attr_reader checked: bool | :mixed | nil
+    attr_reader expanded: bool?
+    attr_reader pressed: bool?
+    attr_reader busy: bool
+    attr_reader disabled: bool
+    attr_reader required: bool
+    attr_reader invalid: bool
+    attr_reader secret: bool
+    attr_reader multiline: bool
+    attr_reader multiselectable: bool
+    attr_reader readonly: bool
+    attr_reader num: Numeric?
+    attr_reader min: Numeric?
+    attr_reader max: Numeric?
+    attr_reader step: Numeric?
+    attr_reader pos: Integer?
+    attr_reader size: Integer?
+    attr_reader level: Integer?
+    attr_reader rows: Integer?
+    attr_reader cols: Integer?
+    attr_reader row: Integer?
+    attr_reader col: Integer?
+    attr_reader live: live?
+    attr_reader selection: Selection?
+    attr_reader bounds: Bounds?
+    attr_reader labelled_by: Array[key]
+    attr_reader described_by: Array[key]
+    attr_reader controls: Array[key]
+    attr_reader active_descendant: key?
+    attr_reader children: Array[Element]
+
+    def self.new: (
+      role role,
+      ?key: key?,
+      ?label: String?,
+      ?value: String?,
+      ?description: String?,
+      ?placeholder: String?,
+      ?lang: String?,
+      ?actions: Array[action_name],
+      ?custom_actions: Array[CustomAction],
+      ?selected: bool?,
+      ?checked: bool | :mixed | nil,
+      ?expanded: bool?,
+      ?pressed: bool?,
+      ?busy: bool,
+      ?disabled: bool,
+      ?required: bool,
+      ?invalid: bool,
+      ?secret: bool,
+      ?multiline: bool,
+      ?multiselectable: bool,
+      ?readonly: bool,
+      ?num: Numeric?,
+      ?min: Numeric?,
+      ?max: Numeric?,
+      ?step: Numeric?,
+      ?pos: Integer?,
+      ?size: Integer?,
+      ?level: Integer?,
+      ?rows: Integer?,
+      ?cols: Integer?,
+      ?row: Integer?,
+      ?col: Integer?,
+      ?live: live?,
+      ?selection: Selection?,
+      ?bounds: Bounds?,
+      ?labelled_by: Array[key],
+      ?described_by: Array[key],
+      ?controls: Array[key],
+      ?active_descendant: key?,
+      ?children: Array[Element]
+    ) -> instance
+  end
+
+  class Tree < Data
+    attr_reader root: Element
+    attr_reader focus: key?
+    attr_reader presentation: presentation
+    attr_reader region: Region?
+
+    def self.new: (
+      Element root,
+      ?focus: key?,
+      ?presentation: presentation,
+      ?region: Region?
+    ) -> instance
+  end
+
+  class Action < Data
+    attr_reader key: key
+    attr_reader name: action_name
+    attr_reader custom_id: Integer?
+    attr_reader value: String?
+    attr_reader num: (Integer | Float)?
+    attr_reader selection: Selection?
+
+    def self.new: (
+      key: key,
+      name: action_name,
+      ?custom_id: Integer?,
+      ?value: String?,
+      ?num: (Integer | Float)?,
+      ?selection: Selection?
+    ) -> instance
+  end
+
+  class TreeError < StandardError
+    attr_reader code: tree_error_code
+
+    def initialize: (tree_error_code code) -> void
+  end
+
+  class Client
+    def initialize: (
+      String name,
+      ?_Output output,
+      ?on_demand: _OnDemand?,
+      ?on_action: _OnAction?,
+      ?text_actions: bool
+    ) -> void
+
+    def supported?: () -> bool?
+    def wanted?: () -> bool
+    def drained?: () -> bool
+    def start: () -> nil
+    def feed: (String data) -> bool
+    def publish: (Tree tree) -> TreeError?
+    def clear: () -> nil
+    def announce: (String text, ?priority: priority) -> nil
+    def suspend: (?timeout: Numeric?) -> bool
+    def resume: () -> nil
+    def close: (?timeout: Numeric?) -> bool
+    def inspect: () -> String
+  end
+end
