@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        ruby: ["3.2", "4.1"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rake test
+      # The type signatures are the same everywhere, and rbs is hard to install on Windows.
+      - run: bundle exec rake rbs
+        if: runner.os == 'Linux'
+      # What RubyGems would publish has to install and load.
+      - run: gem build --strict -o osc508.gem
+      - run: gem install --local osc508.gem
+      - run: ruby -e "require 'osc508'; OSC508::Client"
+  # The copy of the spec's shared examples has to be the current one.
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -fsSL --retry 5 https://raw.githubusercontent.com/osc508/spec/main/tests/replies.json | diff - test/replies.json
+      - run: curl -fsSL --retry 5 https://raw.githubusercontent.com/osc508/spec/main/tests/trees.json | diff - test/trees.json

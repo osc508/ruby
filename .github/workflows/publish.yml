@@ -1,0 +1,34 @@
+# Publishes each GitHub release to https://rubygems.org/gems/osc508. RubyGems
+# trusts this workflow, in the rubygems environment, so there's no key to keep.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  rubygems:
+    runs-on: ubuntu-latest
+    environment: rubygems
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+          bundler-cache: true
+      # The tag and the version in version.rb have to agree.
+      - run: test "v$(ruby -Ilib -r osc508/version -e 'print OSC508::VERSION')" = "$GITHUB_REF_NAME"
+      - run: bundle exec rake
+      - run: gem build --strict -o osc508.gem
+      # Swaps GitHub's token for a RubyGems key that doesn't last long.
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          # The account that owns the gem. RubyGems needs it for the first release.
+          owner: "260336"
+      - run: gem push osc508.gem
