@@ -11,7 +11,30 @@ module OSC508
   # A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.
   # Terminals use it to show what a screen reader is reading, so give it to the focused element and to
   # those that take actions. `col` and `row` count from 0.
-  Bounds = Data.define(:col, :row, :cols, :rows)
+  Bounds = Data.define(:col, :row, :cols, :rows) do
+    # The part that's inside `to`, such as the screen or the pane that the element is in. It's nil if no
+    # cell of it is.
+    def clip(to)
+      left = [col, to.col].max
+      top = [row, to.row].max
+      width = [col + cols, to.col + to.cols].min - left
+      height = [row + rows, to.row + to.rows].min - top
+      with(col: left, row: top, cols: width, rows: height) if width.positive? && height.positive?
+    end
+
+    # The smallest rectangle around both, such as for a label and the field next to it. One without
+    # cells doesn't count.
+    def union(other)
+      return self unless other.cols.positive? && other.rows.positive?
+      return other unless cols.positive? && rows.positive?
+
+      left = [col, other.col].min
+      top = [row, other.row].min
+      width = [col + cols, other.col + other.cols].max - left
+      height = [row + rows, other.row + other.rows].max - top
+      with(col: left, row: top, cols: width, rows: height)
+    end
+  end
 
   # The part of the screen an inline program draws in (§7.5). `cursor` is the region's row the cursor is
   # on after a frame, from 0. It's the last one if it's left out.

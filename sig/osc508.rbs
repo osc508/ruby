@@ -72,6 +72,9 @@ module OSC508
 
     def self.new: (Integer col, Integer row, Integer cols, Integer rows) -> instance
                 | (col: Integer, row: Integer, cols: Integer, rows: Integer) -> instance
+
+    def clip: (Bounds to) -> Bounds?
+    def union: (Bounds other) -> Bounds
   end
 
   class Region < Data
