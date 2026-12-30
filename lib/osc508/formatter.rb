@@ -5,7 +5,7 @@ require "json"
 module OSC508
   # Writes trees out for tests.
   module Formatter
-    STATES = %i[busy disabled required invalid secret multiselectable readonly].freeze
+    STATES = %i[busy disabled hidden required invalid secret multiselectable readonly].freeze
 
     module_function
 

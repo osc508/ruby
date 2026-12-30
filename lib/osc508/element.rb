@@ -66,6 +66,9 @@ module OSC508
   # `selected`::
   #   `false` says the element can be selected but isn't, which is different from leaving it out.
   #   `checked`, `expanded` and `pressed` work the same way, and `checked` can be `:mixed`.
+  # `hidden`::
+  #   Whether the element is kept from what reads the tree, with everything inside it. Leaving the
+  #   element out does the same, and sends less.
   # `secret`::
   #   Whether the element is a secret. Its value is never sent (§12.3).
   # `pos` and `size`::
@@ -81,7 +84,7 @@ module OSC508
     :role, :key, :label, :value, :description, :placeholder, :lang,
     :actions, :custom_actions,
     :selected, :checked, :expanded, :pressed,
-    :busy, :disabled, :required, :invalid, :secret, :multiline, :multiselectable, :readonly,
+    :busy, :disabled, :hidden, :required, :invalid, :secret, :multiline, :multiselectable, :readonly,
     :num, :min, :max, :step,
     :pos, :size, :level, :rows, :cols, :row, :col,
     :live, :selection, :bounds,
@@ -96,7 +99,7 @@ module OSC508
       role:, key: nil, label: nil, value: nil, description: nil, placeholder: nil, lang: nil,
       actions: [], custom_actions: [],
       selected: nil, checked: nil, expanded: nil, pressed: nil,
-      busy: false, disabled: false, required: false, invalid: false, secret: false,
+      busy: false, disabled: false, hidden: false, required: false, invalid: false, secret: false,
       multiline: false, multiselectable: false, readonly: false,
       num: nil, min: nil, max: nil, step: nil,
       pos: nil, size: nil, level: nil, rows: nil, cols: nil, row: nil, col: nil,

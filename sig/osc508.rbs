@@ -101,6 +101,7 @@ module OSC508
     attr_reader pressed: bool?
     attr_reader busy: bool
     attr_reader disabled: bool
+    attr_reader hidden: bool
     attr_reader required: bool
     attr_reader invalid: bool
     attr_reader secret: bool
@@ -143,6 +144,7 @@ module OSC508
       ?pressed: bool?,
       ?busy: bool,
       ?disabled: bool,
+      ?hidden: bool,
       ?required: bool,
       ?invalid: bool,
       ?secret: bool,
