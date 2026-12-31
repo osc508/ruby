@@ -109,6 +109,35 @@ module OSC508
     )
       super
     end
+
+    # Connects this text field to the list that it filters (§7.10). It gives a copy of the field, and the
+    # key to use as the tree's `focus`:
+    #
+    #     field, focus = field.connect_list(list, current: "main.rb", at_item: false)
+    #
+    # The list is nil while it isn't showing. `current` is the key of the item that Enter would choose.
+    # `at_item` is whether the user went to that item, such as with the arrow keys. It has to be false
+    # again as soon as a key edits the text or moves the caret, because screen readers only echo typing
+    # while the field has the focus.
+    #
+    # The copy has `controls` and `active_descendant`, and `expanded` if it's a combobox. An item that
+    # isn't in the list doesn't count. The field and the list need keys.
+    def connect_list(list, current:, at_item:)
+      current = nil unless current && list&.shows?(current)
+      field = with(
+        expanded: role == :combobox ? !list.nil? : expanded,
+        controls: [list&.key].compact,
+        active_descendant: at_item ? nil : current
+      )
+      [field, (at_item && current) || key]
+    end
+
+    protected
+
+    # Whether something inside has the key, and isn't hidden.
+    def shows?(key)
+      !hidden && children.any? { |child| !child.hidden && (child.key == key || child.shows?(key)) }
+    end
   end
 
   # A program's whole interface, as it is on screen now.

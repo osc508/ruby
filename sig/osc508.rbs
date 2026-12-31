@@ -171,6 +171,10 @@ module OSC508
       ?active_descendant: key?,
       ?children: Array[Element]
     ) -> instance
+
+    def connect_list: (Element? list, current: key?, at_item: bool) -> [Element, key?]
+
+    def shows?: (key key) -> bool
   end
 
   class Tree < Data
