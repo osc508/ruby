@@ -6,7 +6,12 @@ module OSC508
 
   # A caret, when both ends are equal, or a selection, as indexes into an element's `value`. They count
   # characters, as `String#[]` and `String#length` do.
-  Selection = Data.define(:anchor, :focus)
+  Selection = Data.define(:anchor, :focus) do
+    # A caret, with nothing selected.
+    def self.caret(index)
+      new(index, index)
+    end
+  end
 
   # A rectangle of cells, relative to the program's region: the whole screen for a fullscreen program.
   # Terminals use it to show what a screen reader is reading, so give it to the focused element and to

@@ -25,5 +25,19 @@ module OSC508
     Formatter.format(tree)
   end
 
+  # Text as one line, for a label. It takes out what only means something to the eye: colors and other
+  # escape sequences, box drawing and blocks, a braille pattern on its own, which is a frame of a
+  # spinner, and the spaces and line breaks that line things up.
+  def self.one_line(text)
+    Text.one_line(text)
+  end
+
+  # Splits text into parts that each fit into one label or one announcement, which are cut off
+  # otherwise. It splits at line ends or spaces if it can, and drops the spaces there. Empty text has no
+  # parts.
+  def self.split_text(text)
+    Text.split(text, Compiler::MAX_TEXT)
+  end
+
   private_constant :Compiled, :Compiler, :Formatter, :Payloads, :Placed, :Scanner, :Text, :Wire
 end

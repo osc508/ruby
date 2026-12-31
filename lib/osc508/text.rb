@@ -5,6 +5,9 @@ module OSC508
   module Text
     CONTROLS = /[\u0000-\u001f\u007f-\u009f]/
     CONTROLS_IN_LINES = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/
+    ESCAPES = %r{\e(?:\[[0-?]*[ -/]*[@-~]|[\]PX^_][^\a\e]*(?:\a|\e\\)|[ -/]*[0-~])}
+    DRAWING = /[\u0000-\u001f\u007f-\u009f\u2500-\u259f]/
+    SPINNER = /\A[\u2800-\u28ff]\z/
 
     module_function
 
@@ -15,6 +18,28 @@ module OSC508
       return text if text.bytesize <= limit
 
       "#{text.byteslice(0, limit - "…".bytesize).scrub("")}…"
+    end
+
+    def one_line(text)
+      words = utf8(text.to_s).gsub(ESCAPES, "").gsub(DRAWING, " ").split(/[[:space:]]+/)
+      words.reject { |word| word.empty? || word.match?(SPINNER) }.join(" ")
+    end
+
+    def split(text, limit)
+      rest = utf8(text.to_s)
+      parts = []
+      while rest.bytesize > limit
+        part = rest.byteslice(0, limit).scrub("")
+        unless rest.getbyte(part.bytesize).chr.match?(/\s/)
+          line = part.rindex("\n")
+          line = nil if line && part[0, line].bytesize < limit / 2
+          cut = line || part.rindex(/\s/)
+          part = part[0, cut] if cut
+        end
+        rest = rest.byteslice(part.bytesize..).lstrip
+        parts << part.rstrip
+      end
+      (parts << rest).reject(&:empty?)
     end
 
     # Text for the program to put in an element, without control characters that nobody could have typed

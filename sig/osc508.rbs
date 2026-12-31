@@ -50,6 +50,8 @@ module OSC508
 
   # Writes a tree out as it would be sent, for a test to compare (§11.5).
   def self.format: (Tree tree) -> String
+  def self.one_line: (String text) -> String
+  def self.split_text: (String text) -> Array[String]
 
   class CustomAction < Data
     attr_reader id: Integer
@@ -62,6 +64,8 @@ module OSC508
   class Selection < Data
     attr_reader anchor: Integer
     attr_reader focus: Integer
+
+    def self.caret: (Integer index) -> instance
 
     def self.new: (Integer anchor, Integer focus) -> instance
                 | (anchor: Integer, focus: Integer) -> instance
