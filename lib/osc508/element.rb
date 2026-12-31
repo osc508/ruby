@@ -79,9 +79,6 @@ module OSC508
   #   `scrollbar`, `menu`, `menubar`, `menuitem`, `menuitemcheckbox`, `menuitemradio`, `tablist`, `tab`,
   #   `tree`, `treeitem`, `grid`, `row`, `gridcell`, `columnheader`, `rowheader`, `group`, `toolbar`, or
   #   a `separator` that can have the focus (§7.3).
-  # `hidden`::
-  #   Whether the element is kept from what reads the tree, with everything inside it. Leaving the
-  #   element out does the same, and sends less.
   # `required`::
   #   Whether the element has to be filled in. Only for a `checkbox`, `switch`, `radiogroup`, `textbox`,
   #   `searchbox`, `combobox`, `listbox`, `tree`, `spinbutton`, `gridcell`, `columnheader` or `rowheader`
@@ -102,7 +99,7 @@ module OSC508
     :role, :key, :label, :value, :description, :placeholder, :lang,
     :actions, :custom_actions,
     :selected, :checked, :expanded, :pressed, :has_popup,
-    :busy, :disabled, :hidden, :required, :invalid, :secret, :multiline, :multiselectable, :readonly,
+    :busy, :disabled, :required, :invalid, :secret, :multiline, :multiselectable, :readonly,
     :num, :min, :max, :step,
     :pos, :size, :level, :rows, :cols, :row, :col,
     :live, :selection, :bounds,
@@ -117,7 +114,7 @@ module OSC508
       role:, key: nil, label: nil, value: nil, description: nil, placeholder: nil, lang: nil,
       actions: [], custom_actions: [],
       selected: nil, checked: nil, expanded: nil, pressed: nil, has_popup: nil,
-      busy: false, disabled: false, hidden: false, required: false, invalid: false, secret: false,
+      busy: false, disabled: false, required: false, invalid: false, secret: false,
       multiline: false, multiselectable: false, readonly: false,
       num: nil, min: nil, max: nil, step: nil,
       pos: nil, size: nil, level: nil, rows: nil, cols: nil, row: nil, col: nil,
@@ -152,9 +149,9 @@ module OSC508
 
     protected
 
-    # Whether something inside has the key, and isn't hidden.
+    # Whether something inside has the key.
     def shows?(key)
-      !hidden && children.any? { |child| !child.hidden && (child.key == key || child.shows?(key)) }
+      children.any? { |child| child.key == key || child.shows?(key) }
     end
   end
 

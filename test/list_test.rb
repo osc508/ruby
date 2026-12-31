@@ -7,8 +7,7 @@ class ListTest < Minitest::Test
 
   LIST = Element.new(:listbox, key: "list", children: [
     Element.new(:option, key: "a"),
-    Element.new(:group, key: "more", children: [Element.new(:option, key: "b")]),
-    Element.new(:option, key: "c", hidden: true)
+    Element.new(:group, key: "more", children: [Element.new(:option, key: "b")])
   ])
 
   def test_connect_list
@@ -16,7 +15,6 @@ class ListTest < Minitest::Test
       [LIST, "a", false, "field", "a"],
       [LIST, "a", true, "a", nil],
       [LIST, "b", true, "b", nil],
-      [LIST, "c", true, "field", nil],
       [LIST, "gone", true, "field", nil],
       [LIST, nil, true, "field", nil],
       [nil, "a", true, "field", nil]

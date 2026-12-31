@@ -86,7 +86,6 @@ module OSC508
         has_popup: element.has_popup&.to_s,
         busy: flag(element.busy),
         disabled: flag(element.disabled),
-        hidden: flag(element.hidden),
         required: flag(element.required),
         invalid: flag(element.invalid),
         secret: flag(element.secret),

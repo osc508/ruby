@@ -105,7 +105,6 @@ module OSC508
     attr_reader has_popup: popup?
     attr_reader busy: bool
     attr_reader disabled: bool
-    attr_reader hidden: bool
     attr_reader required: bool
     attr_reader invalid: bool
     attr_reader secret: bool
@@ -149,7 +148,6 @@ module OSC508
       ?has_popup: popup?,
       ?busy: bool,
       ?disabled: bool,
-      ?hidden: bool,
       ?required: bool,
       ?invalid: bool,
       ?secret: bool,
