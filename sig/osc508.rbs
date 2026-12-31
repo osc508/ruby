@@ -20,6 +20,9 @@ module OSC508
                    | :scroll_up | :scroll_down | :show_context_menu | :dismiss | :custom
                    | :set_value | :set_selection
 
+  # What an element opens (§7.3).
+  type popup = :menu | :listbox | :tree | :grid | :dialog
+
   # How changes to an element are announced (§7.4).
   type live = :off | :polite | :assertive
 
@@ -99,6 +102,7 @@ module OSC508
     attr_reader checked: bool | :mixed | nil
     attr_reader expanded: bool?
     attr_reader pressed: bool?
+    attr_reader has_popup: popup?
     attr_reader busy: bool
     attr_reader disabled: bool
     attr_reader hidden: bool
@@ -142,6 +146,7 @@ module OSC508
       ?checked: bool | :mixed | nil,
       ?expanded: bool?,
       ?pressed: bool?,
+      ?has_popup: popup?,
       ?busy: bool,
       ?disabled: bool,
       ?hidden: bool,

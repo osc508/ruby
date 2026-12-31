@@ -83,6 +83,7 @@ module OSC508
         checked: element.checked.to_s == "mixed" ? "mixed" : state(element.checked),
         expanded: state(element.expanded),
         pressed: state(element.pressed),
+        has_popup: element.has_popup&.to_s,
         busy: flag(element.busy),
         disabled: flag(element.disabled),
         hidden: flag(element.hidden),

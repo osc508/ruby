@@ -65,10 +65,28 @@ module OSC508
   #   Actions of the program's own, as `CustomAction` objects.
   # `selected`::
   #   `false` says the element can be selected but isn't, which is different from leaving it out.
-  #   `checked`, `expanded` and `pressed` work the same way, and `checked` can be `:mixed`.
+  #   `checked`, `expanded` and `pressed` work the same way.
+  # `checked`::
+  #   `true`, `false` or `:mixed`, which is only for a `checkbox` or `menuitemcheckbox` that stands for
+  #   several others, when only some of them are checked (§7.3). Terminals take it for false on a
+  #   `radio`, `menuitemradio` or `switch`.
+  # `has_popup`::
+  #   What it opens, such as a menu for a button that opens one: `:menu`, `:listbox`, `:tree`, `:grid` or
+  #   `:dialog`. `expanded` says whether that's open now.
+  # `disabled`::
+  #   Whether the element can't be used now. Only for a `button`, `link`, `checkbox`, `switch`, `radio`,
+  #   `radiogroup`, `textbox`, `searchbox`, `combobox`, `listbox`, `option`, `slider`, `spinbutton`,
+  #   `scrollbar`, `menu`, `menubar`, `menuitem`, `menuitemcheckbox`, `menuitemradio`, `tablist`, `tab`,
+  #   `tree`, `treeitem`, `grid`, `row`, `gridcell`, `columnheader`, `rowheader`, `group`, `toolbar`, or
+  #   a `separator` that can have the focus (§7.3).
   # `hidden`::
   #   Whether the element is kept from what reads the tree, with everything inside it. Leaving the
   #   element out does the same, and sends less.
+  # `required`::
+  #   Whether the element has to be filled in. Only for a `checkbox`, `switch`, `radiogroup`, `textbox`,
+  #   `searchbox`, `combobox`, `listbox`, `tree`, `spinbutton`, `gridcell`, `columnheader` or `rowheader`
+  #   (§7.3). A choice between radio buttons is required as a whole, so set it on the `radiogroup` and
+  #   not on each `radio`.
   # `secret`::
   #   Whether the element is a secret. Its value is never sent (§12.3).
   # `pos` and `size`::
@@ -83,7 +101,7 @@ module OSC508
   class Element < Data.define(
     :role, :key, :label, :value, :description, :placeholder, :lang,
     :actions, :custom_actions,
-    :selected, :checked, :expanded, :pressed,
+    :selected, :checked, :expanded, :pressed, :has_popup,
     :busy, :disabled, :hidden, :required, :invalid, :secret, :multiline, :multiselectable, :readonly,
     :num, :min, :max, :step,
     :pos, :size, :level, :rows, :cols, :row, :col,
@@ -98,7 +116,7 @@ module OSC508
     def initialize(
       role:, key: nil, label: nil, value: nil, description: nil, placeholder: nil, lang: nil,
       actions: [], custom_actions: [],
-      selected: nil, checked: nil, expanded: nil, pressed: nil,
+      selected: nil, checked: nil, expanded: nil, pressed: nil, has_popup: nil,
       busy: false, disabled: false, hidden: false, required: false, invalid: false, secret: false,
       multiline: false, multiselectable: false, readonly: false,
       num: nil, min: nil, max: nil, step: nil,

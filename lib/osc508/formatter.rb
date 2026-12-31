@@ -33,6 +33,7 @@ module OSC508
         ("checked=#{node[:checked]}" unless node[:checked].nil?),
         ("pressed=#{node[:pressed]}" unless node[:pressed].nil?),
         ((node[:expanded] ? "expanded" : "collapsed") unless node[:expanded].nil?),
+        ("has_popup=#{node[:has_popup]}" if node[:has_popup]),
         *STATES.select { |state| node[state] },
         ("level=#{node[:level]}" if node[:level]),
         ("num=#{number(node[:num])}" if node[:num]),

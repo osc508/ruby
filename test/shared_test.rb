@@ -60,7 +60,7 @@ class SharedTest < Minitest::Test
 
   # An element as the examples write it. It fails on a field that `Element` doesn't have.
   def element(json)
-    fields = symbols(json, :role, :checked, :live)
+    fields = symbols(json, :role, :checked, :has_popup, :live)
     fields[:actions]&.map!(&:to_sym)
     fields[:children] = fields[:children].map { |child| element(child) } if fields[:children]
     fields[:custom_actions]&.map! { |action| CustomAction.new(**action) }
