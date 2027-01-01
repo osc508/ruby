@@ -84,6 +84,7 @@ module OSC508
         expanded: state(element.expanded),
         pressed: state(element.pressed),
         has_popup: element.has_popup&.to_s,
+        orientation: element.orientation&.to_s,
         busy: flag(element.busy),
         disabled: flag(element.disabled),
         required: flag(element.required),

@@ -23,6 +23,9 @@ module OSC508
   # What an element opens (§7.3).
   type popup = :menu | :listbox | :tree | :grid | :dialog
 
+  # Which way an element runs (§7.3).
+  type orientation = :horizontal | :vertical
+
   # How changes to an element are announced (§7.4).
   type live = :off | :polite | :assertive
 
@@ -107,6 +110,7 @@ module OSC508
     attr_reader expanded: bool?
     attr_reader pressed: bool?
     attr_reader has_popup: popup?
+    attr_reader orientation: orientation?
     attr_reader busy: bool
     attr_reader disabled: bool
     attr_reader required: bool
@@ -150,6 +154,7 @@ module OSC508
       ?expanded: bool?,
       ?pressed: bool?,
       ?has_popup: popup?,
+      ?orientation: orientation?,
       ?busy: bool,
       ?disabled: bool,
       ?required: bool,

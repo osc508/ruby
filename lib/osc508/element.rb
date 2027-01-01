@@ -78,6 +78,11 @@ module OSC508
   # `has_popup`::
   #   What it opens, such as a menu for a button that opens one: `:menu`, `:listbox`, `:tree`, `:grid` or
   #   `:dialog`. `expanded` says whether that's open now.
+  # `orientation`::
+  #   Which way it runs, `:horizontal` or `:vertical`, if that isn't the usual way for its role. It tells
+  #   people which arrow keys to press. A `slider`, `tablist`, `toolbar`, `menubar` and `separator` are
+  #   usually horizontal. A `scrollbar`, `listbox`, `menu` and `tree` are usually vertical, and a
+  #   `radiogroup` has no usual way. Other roles can't have it (§7.3).
   # `disabled`::
   #   Whether the element can't be used now. Only for a `button`, `link`, `checkbox`, `switch`, `radio`,
   #   `radiogroup`, `textbox`, `searchbox`, `combobox`, `listbox`, `option`, `slider`, `spinbutton`,
@@ -103,7 +108,7 @@ module OSC508
   class Element < Data.define(
     :role, :key, :label, :value, :description, :placeholder, :lang,
     :actions, :custom_actions,
-    :selected, :checked, :expanded, :pressed, :has_popup,
+    :selected, :checked, :expanded, :pressed, :has_popup, :orientation,
     :busy, :disabled, :required, :invalid, :secret, :multiline, :multiselectable, :readonly,
     :num, :min, :max, :step,
     :pos, :size, :level, :rows, :cols, :row, :col,
@@ -118,7 +123,7 @@ module OSC508
     def initialize(
       role:, key: nil, label: nil, value: nil, description: nil, placeholder: nil, lang: nil,
       actions: [], custom_actions: [],
-      selected: nil, checked: nil, expanded: nil, pressed: nil, has_popup: nil,
+      selected: nil, checked: nil, expanded: nil, pressed: nil, has_popup: nil, orientation: nil,
       busy: false, disabled: false, required: false, invalid: false, secret: false,
       multiline: false, multiselectable: false, readonly: false,
       num: nil, min: nil, max: nil, step: nil,
