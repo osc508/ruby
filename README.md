@@ -11,8 +11,8 @@ each frame, give it an accessibility tree that describes what's on screen. It
 sends the terminal only what changed, sends the whole tree again when the
 terminal asks, and passes user actions, such as clicks, back to the program. It
 needs Ruby 3.2 or later, has no dependencies, and isn't tied to a TUI framework.
-It follows [draft 0.3.26 of the
-spec](https://osc508.github.io/specification/0.3.26/).
+It follows [draft 0.3.28 of the
+spec](https://osc508.github.io/specification/0.3.28/).
 
 ```sh
 gem install osc508
